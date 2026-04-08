@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.P.O.</title>
+    
+    <style>
+        /* Estilos generales del cuerpo: fondo oscuro, texto centrado y pantalla completa */
+        body {
+            background-color: #111;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        /* Estilos para los títulos principal (h1) y secundario (h2) */
+        h1 { color: #4ee44e; letter-spacing: 2px; font-size: 3rem; margin-bottom: 0;}
+        h2 { color: #888; font-size: 12px; letter-spacing: 1px; font-weight: normal; margin-top: 5px; margin-bottom: 40px;}
+        
+        /* Diseño del círculo central que contiene el contador */
+        .circulo {
+            width: 250px;
+            height: 250px;
+            border: 10px solid #1a3a1a;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(78, 228, 78, 0.1);
+            margin-bottom: 10px;
+        }
+        /* Estilo del número grande dentro del círculo */
+        #contador {
+            font-size: 100px;
+            font-weight: bold;
+            color: #4ee44e;
+            margin: 0;
+            line-height: 1;
+        }
+        /* Estilo de la etiqueta de texto bajo el número */
+        .etiqueta { color: #888; font-size: 14px; letter-spacing: 2px; margin-top: 10px;}
+        
+        /* Estilos del botón principal "Generar Reporte IA" */
+        #btn-ia {
+            background-color: #4ee44e;
+            color: #111;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(78, 228, 78, 0.3);
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        /* Efecto visual al hacer clic en el botón */
+        #btn-ia:active { transform: scale(0.95); }
+        
+        /* Clase para ocultar elementos inicialmente */
+        .reporte-oculto { display: none; }
+        
+        /* Estilos del cuadro donde aparecerá el análisis de la IA */
+        #cuadro-reporte {
+            margin-top: 30px;
+            background-color: #1a1a1a;
+            border-left: 5px solid #4ee44e;
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            max-width: 500px;
+            width: 90%;
+        }
+        #cuadro-reporte h3 { color: #4ee44e; margin-top: 0;}
+    </style>
+</head>
+<body>
+
+    <h1>S.A.P.O. 🐸</h1>
+    <h2>SISTEMA DE ALERTA DE PROXIMIDAD OPERATIVA</h2>
+
+    <div class="circulo">
+        <p id="contador">0</p>
+        <p class="etiqueta">TOTAL HISTÓRICO</p>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 20px; color: #a0a0a0; font-family: monospace; font-size: 14px;">
+        <p id="info-personas" style="margin: 5px 0;">Total absoluto: Cargando...</p>
+        <p id="info-hora" style="margin: 5px 0;">Última detección: Cargando...</p>
+    </div>
+
+    <button id="btn-ia">GENERAR REPORTE IA 🚀</button>
+
+    <div style="text-align: center; margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+        <button id="btn-hist-detallado" style="background-color: #222; color: white; border: 1px solid #4ee44e; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold;">HISTORIAL DETALLADO 📋</button>
+        <button id="btn-hist-dias" style="background-color: #222; color: white; border: 1px solid #4ee44e; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold;">RESUMEN POR DÍAS 📅</button>
+    </div>
+
+    <div id="caja-historial" style="display: none; background-color: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 15px; margin-top: 20px; max-height: 250px; overflow-y: auto; width: 90%; max-width: 450px;">
+        <h3 id="titulo-historial" style="color: #4ee44e; text-align: center; margin-top: 0;">Últimos Registros</h3>
+        <ul id="lista-historial" style="list-style: none; padding: 0; color: #ccc; font-family: monospace; font-size: 13px;">
+            </ul>
+    </div>
+
+    <div id="cuadro-reporte" class="reporte-oculto">
+        <h3>REPORTE IA:</h3>
+        <p id="texto-reporte">Analizando...</p>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
